@@ -1,54 +1,342 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> PSB MURSALIN | আমার ব্যক্তিগত ওয়েবসাইট</title>
+<meta name="theme-color" content="#091426">
+<meta name="description" content="PSB MURSALIN Personal Portfolio">
+<title>PSB MURSALIN | Official Portfolio</title>
+
 <style>
-:root{--navy:#102a43;--blue:#1769aa;--gold:#f2c14e;--paper:#f4f7fb;--ink:#172b4d}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
-header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:52px 20px 42px;text-align:center}
-header .tag{display:inline-block;border:1px solid #ffffff70;border-radius:99px;padding:4px 14px;font-size:14px}
-h1{font-size:clamp(2rem,6vw,3.4rem);margin:12px 0 4px}header p{margin:5px auto;max-width:650px}
-nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 12px #102a4318;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;z-index:2}
-nav a{color:var(--navy);text-decoration:none;padding:7px 12px;border-radius:20px;font-size:14px}nav a:hover{background:#e8f1fa}
-main{max-width:1000px;margin:28px auto;padding:0 16px}
-section{background:white;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 6px 24px #102a430c}
-h2{margin:0 0 12px;color:var(--blue);font-size:1.45rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.tile{background:#f1f6fb;border:1px solid #e1eaf3;border-radius:14px;padding:18px}
-.tile h3{margin:0 0 6px;color:var(--navy)}
-.placeholder{color:#63758a;font-size:14px}
-footer{text-align:center;padding:25px;color:#60738a;font-size:14px}
+:root{
+  --dark:#091426;
+  --navy:#102746;
+  --gold:#e9bd62;
+  --white:#fff;
+  --muted:#aab8ca;
+  --light:#f5f7fb;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:var(--light);
+  color:#17243a;
+  line-height:1.7;
+}
+a{text-decoration:none}
+header{
+  background:var(--dark);
+  padding:15px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  color:var(--gold);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+nav{display:flex;gap:19px;flex-wrap:wrap}
+nav a{color:white;font-size:14px}
+nav a:hover{color:var(--gold)}
+
+.hero{
+  min-height:510px;
+  background:linear-gradient(120deg,#091426,#17395f);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:65px 20px;
+}
+.hero-content{max-width:750px}
+.tag{
+  color:var(--gold);
+  border:1px solid #e9bd6280;
+  padding:7px 17px;
+  border-radius:30px;
+  display:inline-block;
+  font-size:12px;
+  letter-spacing:2px;
+}
+.hero h1{
+  font-size:clamp(38px,8vw,68px);
+  margin:20px 0 8px;
+  line-height:1.2;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+  color:#d1dbea;
+  max-width:590px;
+  margin:15px auto 27px;
+}
+.btn{
+  display:inline-block;
+  padding:12px 25px;
+  background:var(--gold);
+  color:var(--dark);
+  border-radius:30px;
+  font-weight:bold;
+  margin:5px;
+}
+.btn2{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:65px 20px;
+}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:#b68b42;letter-spacing:2px;font-weight:bold}
+.heading h2{font-size:32px;color:var(--navy);margin-top:5px}
+.heading p{color:#718096}
+
+.about-box{
+  background:white;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 8px 30px #102a4310;
+}
+.about-box h3{font-size:24px;color:var(--navy);margin-bottom:12px}
+.about-box p{color:#59677c;margin:8px 0}
+
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+}
+.skill{
+  background:white;
+  padding:23px 12px;
+  text-align:center;
+  border-radius:15px;
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 5px 20px #102a4309;
+  font-weight:bold;
+}
+.skill span{display:block;font-size:28px;margin-bottom:7px}
+
+.filters{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:28px;
+}
+.filter{
+  padding:9px 19px;
+  border:1px solid #d8e0eb;
+  background:white;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:14px;
+}
+.filter.active{
+  background:var(--dark);
+  color:white;
+  border-color:var(--dark);
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 7px 25px #102a4310;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-5px)}
+.art{
+  height:190px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:15px;
+  color:white;
+  font-size:23px;
+  font-weight:bold;
+}
+.art1{background:linear-gradient(135deg,#102746,#bd9149)}
+.art2{background:linear-gradient(135deg,#252c50,#637fa8)}
+.art3{background:linear-gradient(135deg,#37244d,#b47796)}
+.art4{background:linear-gradient(135deg,#174a43,#7baf91)}
+.card-info{padding:17px}
+.card-info h3{color:var(--navy);font-size:18px}
+.card-info p{font-size:13px;color:#78869a}
+
+.contact{
+  background:linear-gradient(135deg,#091426,#19395f);
+  border-radius:20px;
+  text-align:center;
+  padding:45px 20px;
+  color:white;
+}
+.contact h2{color:var(--gold);font-size:30px}
+.contact p{color:#d0d9e7;margin:12px 0}
+footer{
+  background:#07101e;
+  color:#aab8ca;
+  text-align:center;
+  padding:24px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  nav{justify-content:center;gap:13px}
+  .hero{min-height:440px}
+  .container{padding:45px 16px}
+  .heading h2{font-size:27px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <span class="tag">আমার ব্যক্তিগত ওয়েবসাইট</span>
-  <h1>PSB MURSALIN</h1>
-  <p>আমার পরিচয়, গান, ভিডিও, লেখা, স্মৃতি ও গল্পের ছোট্ট অনলাইন ঠিকানা।</p>
-  <p><strong>নীলফামারী গভর্নমেন্ট হাই স্কুল</strong></p>
+  <div class="logo">PSB MURSALIN</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
-<nav>
-  <a href="#about">আমার পরিচয়</a><a href="#songs">গান</a><a href="#videos">ভিডিও</a>
-  <a href="#writing">কনটেন্ট</a><a href="#memories">স্মৃতি</a><a href="#stories">গল্প ও ইতিহাস</a>
-</nav>
-<main>
-<section id="about">
-  <h2>আমার পরিচয়</h2>
-  <p>স্বাগতম! PSB MURSALIN। এই ওয়েবসাইটে আমার পছন্দের কাজ, সৃজনশীলতা, অভিজ্ঞতা এবং জীবনের নানা মুহূর্ত সবার সঙ্গে ভাগ করে নেব।</p>
-  <p><strong>আমার স্কুল:</strong> নীলফামারী গভর্নমেন্ট হাই স্কুল</p>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">WELCOME TO MY WORLD</span>
+    <h1>I'm <span>PSB MURSALIN</span></h1>
+    <p>Creative Mind | Digital Creator | AI Enthusiast</p>
+    <p>আমার সৃজনশীল কাজ, ডিজাইন, ভিডিও এবং ব্যক্তিগত পথচলার একটি সুন্দর ডিজিটাল ঠিকানা।</p>
+    <a class="btn" href="#portfolio">Explore My Work</a>
+    <a class="btn btn2" href="#about">About Me</a>
+  </div>
 </section>
-<section id="songs"><h2>🎵 আমার গান</h2><div class="tile"><p class="placeholder">এখানে তোমার গানের অডিও বা গানের ভিডিওর লিংক যোগ করা হবে।</p></div></section>
-<section id="videos"><h2>🎬 আমার ভিডিও</h2><div class="grid">
-  <div class="tile"><h3>লিপসিংক ও গান</h3><p class="placeholder">এখানে লিপসিংক ভিডিও যোগ করো।</p></div>
-  <div class="tile"><h3>খেলাধুলা</h3><p class="placeholder">এখানে খেলাধুলার ভিডিও যোগ করো।</p></div>
-  <div class="tile"><h3>অন্যান্য ভিডিও</h3><p class="placeholder">এখানে তোমার অন্য ভিডিও যোগ করো।</p></div>
-</div></section>
-<section id="writing"><h2>✍️ আমার কনটেন্ট ও লেখা</h2><p class="placeholder">এখানে তোমার নিজের লেখা, ভাবনা, ছবি-সহ পোস্ট এবং নতুন কনটেন্ট প্রকাশ করতে পারবে।</p></section>
-<section id="memories"><h2>📸 আমার পুরনো স্মৃতি</h2><p class="placeholder">এখানে পুরনো ছবি, বিশেষ দিনের ঘটনা এবং প্রিয় স্মৃতিগুলো সাজিয়ে রাখবে।</p></section>
-<section id="stories"><h2>📖 আমার গল্প ও ইতিহাস</h2><p class="placeholder">এখানে তোমার জীবনের গল্প, অভিজ্ঞতা এবং নিজের ইতিহাস লিখে প্রকাশ করবে।</p></section>
-</main>
-<footer>© PSB MURSALIN — আমার ব্যক্তিগত ওয়েবসাইট</footer>
+
+<section class="container" id="about">
+  <div class="heading">
+    <small>GET TO KNOW ME</small>
+    <h2>About Me</h2>
+    <p>আমার সম্পর্কে কিছু কথা</p>
+  </div>
+  <div class="about-box">
+    <h3>Hello! I'm PSB MURSALIN</h3>
+    <p>স্বাগতম আমার ব্যক্তিগত ওয়েবসাইটে। আমি সৃজনশীল কাজ, ডিজাইন, ডিজিটাল কনটেন্ট এবং নতুন প্রযুক্তি নিয়ে কাজ করতে আগ্রহী।</p>
+    <p><strong>Education:</strong> নীলফামারী গভর্নমেন্ট হাই স্কুল</p>
+    <p><strong>Interest:</strong> Graphic Design, AI Creativity, Video Creation</p>
+  </div>
+</section>
+
+<section class="container" id="skills">
+  <div class="heading">
+    <small>WHAT I LOVE</small>
+    <h2>My Skills & Interests</h2>
+    <p>আমার দক্ষতা ও আগ্রহ</p>
+  </div>
+  <div class="skills">
+    <div class="skill"><span>🎨</span>Graphic Design</div>
+    <div class="skill"><span>🎬</span>Video Creation</div>
+    <div class="skill"><span>🤖</span>AI Creativity</div>
+    <div class="skill"><span>✍️</span>Content Creation</div>
+    <div class="skill"><span>📸</span>Photography</div>
+    <div class="skill"><span>💡</span>Creative Ideas</div>
+  </div>
+</section>
+
+<section class="container" id="portfolio">
+  <div class="heading">
+    <small>MY CREATIVE WORLD</small>
+    <h2>My Portfolio</h2>
+    <p>আমার নির্বাচিত কাজ ও সৃজনশীলতা</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="design">Design</button>
+    <button class="filter" data-filter="video">Video</button>
+    <button class="filter" data-filter="ai">AI Work</button>
+  </div>
+
+  <div class="gallery">
+
+    <div class="card" data-category="design">
+      <div class="art art1">MY DESIGN</div>
+      <div class="card-info">
+        <h3>Graphic Design</h3>
+        <p>Poster, Banner & Creative Design</p>
+      </div>
+    </div>
+
+    <div class="card" data-category="video">
+      <div class="art art2">MY VIDEO</div>
+      <div class="card-info">
+        <h3>Video Creation</h3>
+        <p>My Creative Video Projects</p>
+      </div>
+    </div>
+
+    <div class="card" data-category="ai">
+      <div class="art art3">AI CREATION</div>
+      <div class="card-info">
+        <h3>AI Creativity</h3>
+        <p>AI Images & Digital Creations</p>
+      </div>
+    </div>
+
+    <div class="card" data-category="design">
+      <div class="art art4">MY PROJECT</div>
+      <div class="card-info">
+        <h3>Creative Projects</h3>
+        <p>My Selected Creative Works</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="contact">
+  <div class="contact">
+    <h2>Let's Connect</h2>
+    <p>আমার কাজ দেখতে ও যোগাযোগ করতে স্বাগতম।</p>
+    <a class="btn" href="mailto:your-email@example.com">Contact Me</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 PSB MURSALIN | Personal Portfolio
+</footer>
+
+<script>
+const buttons=document.querySelectorAll(".filter");
+const cards=document.querySelectorAll(".card");
+
+buttons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    buttons.forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    const selected=button.dataset.filter;
+
+    cards.forEach(card=>{
+      card.style.display=
+        selected==="all" || card.dataset.category===selected
+        ? "block":"none";
+    });
+  });
+});
+</script>
+
 </body>
 </html>
